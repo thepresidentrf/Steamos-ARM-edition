@@ -39,6 +39,12 @@ section "GAMING COMMANDS"
 for c in steam gamescope mangohud; do
   if have "$c"; then printf '%-16s %s\n' "$c" "$(command -v "$c")"; else printf '%-16s %s\n' "$c" "not installed"; fi
 done
+native_steam="$HOME/.local/share/Steam/steamrtarm64/steam"
+if [[ -x "$native_steam" ]]; then
+  echo "Native ARM64 Steam: found at $native_steam"
+else
+  echo "Native ARM64 Steam: not found in the default user path"
+fi
 
 section "VULKAN ICD FILES"
 found=0
