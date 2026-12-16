@@ -5,14 +5,14 @@ Status legend: `planned`, `in progress`, `blocked`, `tested on CM1406`.
 ## Phase 0 — Baseline and provenance
 - [x] Identify the reference Tarkin Arch ARM project.
 - [x] Confirm its documented target board and hardware support.
-- [ ] Record its exact release/commit and license terms.
+- [x] Record its exact release/commit and MIT license terms (`v1.70`, `d13f95e`).
 - [ ] Compare the reference USB image with the user's known-working setup.
 - [ ] Create a reproducible inventory of kernel, DTB, firmware and graphics components.
 
 ## Phase 1 — Reproducible ARM base
 - [ ] Define a minimal Arch Linux ARM64 root filesystem for the CM1406.
 - [ ] Separate generic ARM packages from Tarkin-specific files.
-- [ ] Create non-destructive build scripts and configuration manifests.
+- [x] Add a read-only build scaffold, CM1406 metadata manifest and environment checker (no image writer).
 - [ ] Verify boot from USB while ChromeOS remains intact.
 - [ ] Verify network, display, input and audio on the actual device.
 
