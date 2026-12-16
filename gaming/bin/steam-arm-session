@@ -3,12 +3,18 @@
 # It deliberately does not install Steam or alter the desktop session.
 set -u
 
+STEAM_HOME="${STEAM_HOME:-$HOME/.local/share/Steam}"
+STEAM_NATIVE="$STEAM_HOME/steamrtarm64/steam"
+
 if [[ "${1:-}" == "--check" ]]; then
   if command -v steam >/dev/null 2>&1; then
-    echo "Steam command found: $(command -v steam)"
+    echo "Steam launcher found: $(command -v steam)"
+    exit 0
+  elif [[ -x "$STEAM_NATIVE" ]]; then
+    echo "Native ARM64 Steam client found: $STEAM_NATIVE"
     exit 0
   fi
-  echo "Steam is not installed or is not on PATH."
+  echo "No Steam launcher or native ARM64 client found."
   exit 1
 fi
 
@@ -17,16 +23,16 @@ if [[ "$(uname -m)" != "aarch64" ]]; then
   exit 2
 fi
 
-if ! command -v steam >/dev/null 2>&1; then
-  cat >&2 <<'EOF'
-Steam Gaming Mode cannot start because the Steam client is not installed.
-This launcher does not install Steam automatically.
-Run the CM1406 gaming preflight diagnostic and check the ARM64 client
-installation path before attempting to add Steam.
-EOF
-  exit 127
+if command -v steam >/dev/null 2>&1; then
+  exec steam -gamepadui
+elif [[ -x "$STEAM_NATIVE" ]]; then
+  exec "$STEAM_NATIVE" -gamepadui
 fi
 
-# Steam's gamepad-oriented UI. If this option is unsupported by the
-# installed client, start Steam normally rather than breaking the session.
-exec steam -gamepadui
+cat >&2 <<'EOF'
+Steam Gaming Mode cannot start because no Steam ARM64 client was found.
+Expected either a 'steam' launcher on PATH or:
+  ~/.local/share/Steam/steamrtarm64/steam
+This launcher does not download or install Steam automatically.
+EOF
+exit 127
