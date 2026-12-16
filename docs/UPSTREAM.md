@@ -4,6 +4,8 @@
 
 - Repository: https://github.com/codebutnotnerd/boot-arch-linux-on-CM1406-asus-without-using-ssh
 - Inspected version: 1.70
+- Pinned upstream commit: `d13f95e04ab41c7ae6d71dda7f78e375dffe33a8` (2026-12-11)
+- Upstream tree: `edc689e562996674629d355ea6af8bf1a9bedfa4`
 - Device reported upstream: `google,tarkin` / MediaTek MT8189 / Mali-G57
 - License: MIT (see the upstream repository's LICENSE file)
 
@@ -19,4 +21,4 @@ This repository currently contains design documentation only; no upstream instal
 - every ChromeOS-specific assumption and any firmware/storage side effects;
 - the tests performed on the CM1406.
 
-Do not copy the full installer as-is: it is designed to prepare a Chromebook USB installation and includes device/firmware-specific operations that need a separate safety review.
+Do not copy the full installer as-is: it is designed to run from ChromeOS Developer Mode. It requires ChromeOS-only tools, kernel modules, firmware and signing keys; it writes the chosen USB device and can change firmware boot flags. It is not a generic rootfs/image builder. The SteamOS ARM build workflow must treat it as a reference only until individual components have been audited and separated.
