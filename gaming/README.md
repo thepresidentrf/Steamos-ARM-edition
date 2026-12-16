@@ -2,7 +2,26 @@
 
 Gaming Mode is a planned, separate session intended for controller-first use.
 
-## First prototype
+## Current prototype
+
+- `bin/steam-arm-session` is a guarded launcher for Steam's gamepad UI.
+- `scripts/cm1406-gaming-preflight.sh` collects a read-only hardware and software report.
+- Neither script installs packages, changes boot configuration, writes to internal storage, or assumes Steam is available.
+- The launcher only starts Steam when the command is already installed on an ARM64 system.
+
+Run the diagnostic from the existing Arch USB installation:
+
+```sh
+bash gaming/scripts/cm1406-gaming-preflight.sh
+```
+
+Check whether the launcher can see Steam:
+
+```sh
+bash gaming/bin/steam-arm-session --check
+```
+
+## Next implementation gates
 
 1. Confirm which Steam components are available for ARM64 at the time of testing.
 2. Confirm that the Mali-G57 graphics stack exposes the APIs required by the chosen UI.
