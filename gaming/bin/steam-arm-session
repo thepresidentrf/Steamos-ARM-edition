@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Minimal controller-first session entry point.
+# It deliberately does not install Steam or alter the desktop session.
+set -u
+
+if [[ "${1:-}" == "--check" ]]; then
+  if command -v steam >/dev/null 2>&1; then
+    echo "Steam command found: $(command -v steam)"
+    exit 0
+  fi
+  echo "Steam is not installed or is not on PATH."
+  exit 1
+fi
+
+if [[ "$(uname -m)" != "aarch64" ]]; then
+  echo "This launcher is intended for the CM1406 ARM64 build." >&2
+  exit 2
+fi
+
+if ! command -v steam >/dev/null 2>&1; then
+  cat >&2 <<'EOF'
+Steam Gaming Mode cannot start because the Steam client is not installed.
+This launcher does not install Steam automatically.
+Run the CM1406 gaming preflight diagnostic and check the ARM64 client
+installation path before attempting to add Steam.
+EOF
+  exit 127
+fi
+
+# Steam's gamepad-oriented UI. If this option is unsupported by the
+# installed client, start Steam normally rather than breaking the session.
+exec steam -gamepadui
