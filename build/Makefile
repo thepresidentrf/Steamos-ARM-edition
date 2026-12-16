@@ -19,4 +19,4 @@ inspect:
 	printf 'Installer mode: %s\n' "$$UPSTREAM_INSTALLER_MODE"
 
 validate:
-	@./scripts/check-environment.sh
+	@bash ./scripts/check-environment.sh
