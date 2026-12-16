@@ -25,7 +25,7 @@ Status legend: `planned`, `in progress`, `blocked`, `tested on CM1406`.
 ## Phase 3 — Gaming Mode feasibility
 - [x] Add a read-only CM1406 gaming preflight diagnostic.
 - [x] Add a guarded Steam gamepad-UI launcher (requires an already installed ARM64 Steam client).
-- [ ] Verify ARM64 Steam client availability and installation method on the target system.
+- [x] Identify Valve's public-beta native ARM64 Steam client and a documented Armbian integration reference.\n- [ ] Adapt and verify a non-destructive native client bootstrap for Tarkin.
 - [ ] Verify required graphics APIs and Vulkan behavior on the Mali-G57.
 - [ ] Test Gamescope availability/build compatibility on ARM64.
 - [ ] Prototype a dedicated controller-friendly session.
