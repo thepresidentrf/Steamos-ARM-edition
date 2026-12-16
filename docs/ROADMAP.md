@@ -23,7 +23,9 @@ Status legend: `planned`, `in progress`, `blocked`, `tested on CM1406`.
 - [ ] Verify clean startup, shutdown and recovery.
 
 ## Phase 3 — Gaming Mode feasibility
-- [ ] Verify ARM64 Steam client availability and installation method.
+- [x] Add a read-only CM1406 gaming preflight diagnostic.
+- [x] Add a guarded Steam gamepad-UI launcher (requires an already installed ARM64 Steam client).
+- [ ] Verify ARM64 Steam client availability and installation method on the target system.
 - [ ] Verify required graphics APIs and Vulkan behavior on the Mali-G57.
 - [ ] Test Gamescope availability/build compatibility on ARM64.
 - [ ] Prototype a dedicated controller-friendly session.
