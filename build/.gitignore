@@ -1,0 +1,6 @@
+# Build outputs are local and must not be committed by default.
+out/
+work/
+*.img
+*.img.zst
+*.raw
