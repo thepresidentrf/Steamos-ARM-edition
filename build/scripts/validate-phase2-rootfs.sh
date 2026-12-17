@@ -19,7 +19,6 @@ grep -qx 'kernel_included=false' "$MANIFEST" || fail "kernel status missing"
 grep -qx 'device_tree_included=false' "$MANIFEST" || fail "DTB status missing"
 grep -qx 'depthcharge_payload_included=false' "$MANIFEST" || fail "boot payload status missing"
 pass "manifest explicitly marks the artifact as non-bootable"
-tar --use-compress-program= zstd -tf "$ARCHIVE" >/dev/null 2>&1 || zstd -dc "$ARCHIVE" | tar -tf - >/dev/null
 zstd -dc "$ARCHIVE" | tar -tf - | grep -q '^etc/os-release$' || fail "os-release missing"
 zstd -dc "$ARCHIVE" | tar -tf - | grep -q '^usr/bin/dpkg$' || fail "dpkg missing"
 pass "rootfs contains expected Debian userspace paths"
