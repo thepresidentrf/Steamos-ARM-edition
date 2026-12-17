@@ -85,7 +85,8 @@ rm -f /usr/sbin/policy-rc.d
 
 echo "[6/8] Exporting root filesystem"
 docker export "$CONTAINER" -o "$OUT/rootfs.tar"
-zstd -T0 -19 --rm "$OUT/rootfs.tar" -o "$OUT/steamos-arm64-bookworm-rootfs.tar.zst"
+gzip -n -9 "$OUT/rootfs.tar"
+mv "$OUT/rootfs.tar.gz" "$OUT/steamos-arm64-bookworm-rootfs.tar.gz"
 
 echo "[7/8] Writing build provenance"
 COMMIT="${GITHUB_SHA:-$(git -C "$ROOT" rev-parse HEAD 2>/dev/null || printf unknown)}"
@@ -93,7 +94,7 @@ PACKAGE_HASH="$(sha256sum "$ROOT/build/config/packages-base.txt" | awk '{print $
 IMAGE_ID="$(docker image inspect "$IMAGE" --format '{{.Id}}')"
 cat > "$OUT/build-manifest.txt" <<EOF
 product=SteamOS ARM Edition
-artifact=steamos-arm64-bookworm-rootfs.tar.zst
+artifact=steamos-arm64-bookworm-rootfs.tar.gz
 artifact_type=root-filesystem-only
 bootable=false
 architecture=arm64
@@ -112,9 +113,9 @@ usb_image_included=false
 EOF
 (
   cd "$OUT"
-  sha256sum steamos-arm64-bookworm-rootfs.tar.zst build-manifest.txt > SHA256SUMS
+  sha256sum steamos-arm64-bookworm-rootfs.tar.gz build-manifest.txt > SHA256SUMS
 )
 
 echo "[8/8] Build complete"
-ls -lh "$OUT/steamos-arm64-bookworm-rootfs.tar.zst" "$OUT/build-manifest.txt" "$OUT/SHA256SUMS"
+ls -lh "$OUT/steamos-arm64-bookworm-rootfs.tar.gz" "$OUT/build-manifest.txt" "$OUT/SHA256SUMS"
 echo "IMPORTANT: this is an ARM64 root filesystem artifact, not a bootable CM1406 image."
