@@ -1,42 +1,52 @@
 # SteamOS ARM Edition
 
-An independent, SteamOS-inspired ARM64 gaming system targeting the ASUS Chromebook CM1406.
+An independent ARM64 gaming operating system targeting the ASUS Chromebook CM1406.
 
-> This is a community project, not an official Valve SteamOS release.
+> This is an independent community project, not an official Valve SteamOS release.
 
-## Goal
+## Product goal
 
-Build a bootable ARM64 system on external USB storage, reusing the device support that already works on the CM1406. ChromeOS on the internal storage is to remain untouched.
+Deliver a console-style ARM64 operating system with two integrated experiences:
 
-## Current direction
+- **Gaming Mode:** controller-first, full-screen gaming interface.
+- **Desktop Mode:** KDE Plasma desktop for normal computer use and system maintenance.
 
-- **Base:** Arch Linux ARM64
-- **Target:** ASUS CM1406 / `google,tarkin`
-- **Desktop Mode:** a full desktop session for normal use and maintenance
-- **Gaming Mode:** a separate controller-friendly session, subject to Steam and graphics compatibility
-- **Boot target:** USB storage
+The product is SteamOS ARM Edition. Debian stable ARM64 is the initial userspace foundation only; it is not the product identity or the final user experience.
 
-## Status
+## Frozen Phase 1 platform
 
-<em>Early architecture and feasibility stage — no SteamOS ARM image is ready yet.</em>
+- **Architecture:** native AArch64 / ARM64.
+- **Device:** ASUS Chromebook CM1406, board identifier google,tarkin.
+- **SoC / GPU:** MediaTek MT8189 / Mali-G57 (to be revalidated on the physical device).
+- **Base userspace:** minimal Debian stable ARM64.
+- **Desktop:** KDE Plasma.
+- **Gaming interface:** separate controller-first session, dependent on native ARM64 software compatibility.
+- **Boot medium:** external USB storage.
+- **Internal storage:** ChromeOS must remain untouched.
 
-The existing Tarkin Arch project reports working USB boot, display, keyboard, touchpad, MT7925 Wi-Fi, Mali-G57 desktop rendering, speakers and Bluetooth audio. We will verify what can be reused and independently retest it before calling it part of this project.
+## Current status
 
-Steam ARM64, Gamescope, Vulkan gaming, x86 translation and Proton compatibility are open investigations. None is assumed to work merely because the desktop GPU path works.
+Phase 1 technical design and repository validation infrastructure are being completed on the dev branch. No bootable SteamOS ARM image exists yet.
+
+The existing Tarkin Arch project is retained as a hardware reference for the CM1406 boot path and peripheral support. Its installer is not part of our build process. Kernel, DTB, firmware and Depthcharge-compatible boot assets must be audited and pinned separately before image assembly.
+
+Native ARM64 Steam, Gamescope, Vulkan gaming, x86 translation and Proton remain compatibility investigations. They are not promised by the base-system design.
 
 ## Repository map
 
-- `docs/ARCHITECTURE.md` — system design and technical constraints
-- `docs/ROADMAP.md` — development phases and release gates
-- `hardware/cm1406/` — target-device support and hardware test record
-- `gaming/` — Gaming Mode feasibility and integration
+- docs/PHASE-1-TECHNICAL-SPEC.md — frozen system decisions and acceptance criteria
+- docs/ARCHITECTURE.md — system layers and technical constraints
+- docs/BASE-IMAGE-STRATEGY.md — userspace and board-support strategy
+- docs/ROADMAP.md — phases and release gates
+- build/config/ — CM1406 metadata and base package manifest
+- build/scripts/ — safe validation and build helpers
+- hardware/cm1406/ — board-specific support and hardware test record
+- gaming/ — Gaming Mode and Steam compatibility work
 
-## Reference project
+## Safety
 
-The initial hardware baseline comes from [boot-arch-linux-on-CM1406-asus-without-using-ssh](https://github.com/codebutnotnerd/boot-arch-linux-on-CM1406-asus-without-using-ssh). Its scripts and assets will only be adapted after checking their license, provenance and ChromeOS-specific behavior.
+All initial development targets USB storage. No CI workflow writes to a physical disk. No installer may target internal ChromeOS storage. A generic ARM64 root filesystem must never be labelled a bootable CM1406 image.
 
 ## Development
 
-Active development takes place on the `dev` branch. The `main` branch is reserved for stable milestones.
-
-See the [roadmap](docs/ROADMAP.md) before treating any feature as implemented.
+Active development takes place on dev. The main branch is reserved for stable milestones.
