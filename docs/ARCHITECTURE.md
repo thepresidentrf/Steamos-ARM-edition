@@ -2,40 +2,38 @@
 
 ## Project status
 
-Early design and integration phase. This is an independent, SteamOS-inspired ARM64 gaming distribution for the ASUS Chromebook CM1406. It is **not an official Valve SteamOS release** and is not yet a bootable product.
+Phase 1 defines the architecture for an independent ARM64 gaming operating system targeting the ASUS Chromebook CM1406. It is not an official Valve SteamOS release and is not yet a bootable product.
 
 ## Target hardware
 
 - Device: ASUS Chromebook CM1406
-- ChromeOS board identifier: `google,tarkin`
-- SoC/GPU reported by the existing device-specific Arch project: MediaTek MT8189 / Mali-G57
+- ChromeOS board identifier: google,tarkin
+- SoC / GPU: MediaTek MT8189 / Mali-G57 (reported by the reference project; physical verification remains required)
 - Target architecture: AArch64 (ARM64)
 - Initial boot target: external USB storage; preserve ChromeOS on internal storage
 
-Hardware details must be revalidated against the running device and source project before building release images.
-
 ## System layers
 
-1. **Boot and board support** — reuse the known-working CM1406 USB boot path, kernel/DTB integration, firmware requirements and device configuration from the existing Tarkin Arch project. Do not modify the internal ChromeOS installation as part of normal development.
-2. **Base operating system** — Arch Linux ARM64 userspace, package management and system services.
-3. **Hardware enablement** — Mali-G57 graphics path, Wi-Fi, Bluetooth, audio, keyboard, touchpad, display and power management. Track tested and untested features separately.
-4. **Desktop session** — a maintainable Wayland desktop session for configuration, updates and general use.
-5. **Gaming session** — a separate controller-friendly Steam-style session. Start with Steam Big Picture where the ARM64 client and graphics stack permit it; do not assume x86 games or Proton work.
-6. **System UX** — branded boot artwork, session selector, settings and update workflow, added only after the underlying sessions are reliable.
+1. **Boot and board support** — CM1406-specific kernel, DTB, modules, firmware, Depthcharge-compatible boot payload and USB partition layout. These are separate from the generic userspace.
+2. **Base operating system** — minimal Debian stable ARM64 userspace, package manifest and system services. This is a technical foundation, not the product identity.
+3. **Hardware enablement** — Mali-G57 graphics path, Wi-Fi, Bluetooth, audio, keyboard, touchpad, display, storage and power management.
+4. **Desktop Mode** — KDE Plasma for general use, configuration, updates and recovery.
+5. **Gaming Mode** — a separate controller-first session with Steam integration where supported ARM64 software and graphics drivers permit it.
+6. **System UX** — branded boot, session selection, settings, update workflow and recovery tools.
 
 ## Session model
 
-Desktop Mode and Gaming Mode are separate login/session targets sharing one installed system. Gaming Mode must not launch a nested desktop compositor. A session switch should stop the active session cleanly before starting the other.
+Desktop Mode and Gaming Mode are separate login/session targets sharing one installed system. Gaming Mode must not start a nested desktop compositor. Switching sessions must stop the active session cleanly and provide a safe fallback to Desktop Mode.
 
 ## Graphics and compatibility risks
 
-The reference Tarkin project documents a Mali-G57 GPU path using the ChromeOS Vulkan driver with Mesa Zink for selected Wayland applications. It also documents limitations: X11 applications may fail under its GPU launcher, Chromium/Electron may fall back to CPU rendering, Qt Quick applications may crash, and video decoding remains CPU-based.
+The reference Tarkin project documents a Mali-G57 GPU path for selected Wayland applications, with limitations in X11, Chromium/Electron acceleration, Qt Quick and video decoding. These observations are upstream reports, not validation of this project.
 
-This does **not** establish that Steam, Gamescope, Vulkan gaming, Proton or any particular game will work. Each component needs an ARM64 availability check and a real-device test. Keep software-rendering and terminal recovery paths available.
+They do not establish that Steam, Gamescope, Vulkan gaming, Proton or any particular game will work. Each component needs an ARM64 availability check and a real-device test. Keep software-rendering and terminal recovery paths available.
 
 ## Reuse policy
 
-The reference project is an upstream dependency/reference, not a directory to copy wholesale. Before adapting any script or binary:
+The reference Tarkin project is a board-support reference, not an installer to run blindly. Before adapting any script or binary:
 - inspect its license and attribution requirements;
 - identify ChromeOS-host-specific assumptions;
 - isolate Tarkin-specific support from distribution-level features;
@@ -45,11 +43,16 @@ The reference project is an upstream dependency/reference, not a directory to co
 ## Safety and data preservation
 
 - Development and test images target USB storage.
-- Never target the internal eMMC/UFS device in an installer.
-- Do not change firmware flags automatically as part of a routine update.
-- Any destructive USB operation must identify the target, show its size/model and require explicit confirmation.
-- Keep a recoverable, known-good USB image before testing boot changes.
+- Never target internal eMMC/UFS storage in an installer.
+- Do not change firmware flags automatically as part of routine updates.
+- Any future destructive USB writer must identify the target, show its model and capacity, reject internal storage and require explicit confirmation.
+- Keep a recoverable known-good USB image before testing boot changes.
 
-## Current decision
+## Current decisions
 
-Build a device-specific Arch ARM foundation first, then add a separate gaming session. Do not start by replacing the kernel, boot chain or GPU stack that already works.
+- Product: SteamOS ARM Edition, not a generic desktop rebrand.
+- Architecture: native AArch64.
+- Initial userspace: minimal Debian stable ARM64.
+- Desktop: KDE Plasma.
+- Gaming: separate controller-first session, subject to compatibility tests.
+- Device boot support: separately audited CM1406 kernel, DTB, firmware and Depthcharge path.
