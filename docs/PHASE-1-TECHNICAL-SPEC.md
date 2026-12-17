@@ -101,7 +101,7 @@ Phase 1 CI validates repository metadata and shell scripts only. It must not pub
 - [x] Initial package manifest created.
 - [x] Repository structure documented.
 - [x] CI validation workflow created.
-- [x] Validation script created and run in CI on GitHub.
+- [x] Validation script created and run successfully in GitHub Actions (all job steps passed).
 - [ ] Physical CM1406 boot and peripheral validation — deliberately moved to the hardware integration phase; it cannot be honestly completed by repository-only work.
 
 Phase 1 is complete when the repository validation workflow passes. Physical hardware validation is a separate acceptance gate before any bootable image is released.
