@@ -32,6 +32,8 @@ Status legend: [x] repository/build work completed; [ ] outstanding; hardware ga
 - [x] Add artifact integrity, architecture metadata and contents validation.
 - [x] Add GitHub Actions workflow to build, validate and publish the rootfs artifact.
 - [x] Add local Makefile targets for building and validating Phase 2.
+- [x] Audit the pinned upstream CM1406 board-support reference and record its limitations.
+- [x] Add a read-only CM1406 inventory collector for the actual device.
 - [ ] Confirm a successful GitHub Actions build and downloadable artifact.
 - [ ] Audit and pin CM1406 kernel, DTB, modules, firmware and Depthcharge-compatible boot assets.
 - [ ] Document and validate the CM1406 USB boot payload and partition layout.
