@@ -37,7 +37,12 @@ grep -q 'Gaming Mode' docs/PHASE-1-TECHNICAL-SPEC.md || fail "Gaming Mode scope 
 grep -q 'Desktop Mode' docs/PHASE-1-TECHNICAL-SPEC.md || fail "Desktop Mode scope missing"
 pass "product and safety requirements documented"
 
-if grep -Eiq '(^|[[:space:]])(/dev/mmcblk0|/dev/nvme0n1)([[:space:]]|$)' build/scripts/*.sh; then
+other_build_scripts=()
+while IFS= read -r candidate; do
+  [[ "$candidate" == "build/scripts/validate-phase1.sh" ]] || other_build_scripts+=("$candidate")
+done < <(find build/scripts -maxdepth 1 -type f -name '*.sh' -print)
+
+if (("${#other_build_scripts[@]}" > 0)) && grep -Eiq '(^|[[:space:]])(/dev/mmcblk0|/dev/nvme0n1)([[:space:]]|$)' "${other_build_scripts[@]}"; then
   fail "a build helper contains a hard-coded internal disk target"
 fi
 pass "no hard-coded internal disk target in build helpers"
