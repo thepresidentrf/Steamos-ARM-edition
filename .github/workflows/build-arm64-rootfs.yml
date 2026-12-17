@@ -6,11 +6,13 @@ on:
     branches: [dev]
     paths:
       - "build/**"
+      - "hardware/cm1406/**"
       - ".github/workflows/build-arm64-rootfs.yml"
   pull_request:
     branches: [dev]
     paths:
       - "build/**"
+      - "hardware/cm1406/**"
       - ".github/workflows/build-arm64-rootfs.yml"
 
 permissions:
@@ -28,6 +30,19 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Check shell syntax and package manifest
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          bash -n build/scripts/*.sh hardware/cm1406/*.sh gaming/scripts/*.sh
+          awk '
+            /^[[:space:]]*#/ || /^[[:space:]]*$/ { next }
+            NF != 1 { print "Invalid package manifest line " NR ": " $0; bad=1 }
+            seen[$1]++ { print "Duplicate package: " $1; bad=1 }
+            END { if (bad) exit 1 }
+          ' build/config/packages-base.txt
+          echo "Shell syntax and package manifest checks passed."
 
       - name: Enable ARM64 emulation
         uses: docker/setup-qemu-action@v3
