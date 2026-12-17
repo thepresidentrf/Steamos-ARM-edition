@@ -19,8 +19,6 @@ alsa-utils
 pciutils
 usbutils
 v4l-utils
-firmware-linux
-firmware-misc-nonfree
 locales
 keyboard-configuration
 console-setup
