@@ -34,12 +34,12 @@ Status legend: [x] repository/build work completed; [ ] outstanding; hardware ga
 - [x] Add local Makefile targets for building and validating Phase 2.
 - [x] Audit the pinned upstream CM1406 board-support reference and record its limitations.
 - [x] Add a read-only CM1406 inventory collector for the actual device.
-- [ ] Confirm a successful GitHub Actions build and downloadable artifact.
+- [x] Confirm a successful GitHub Actions build and downloadable artifact (Build #8, 2026-12-17).
 - [ ] Audit and pin CM1406 kernel, DTB, modules, firmware and Depthcharge-compatible boot assets.
 - [ ] Document and validate the CM1406 USB boot payload and partition layout.
 - [ ] Boot on physical CM1406 and test peripherals/recovery.
 
-**Phase 2 repository deliverable:** a reproducibly built ARM64 root filesystem with provenance and checksums. It is explicitly not a bootable image. The board-support and physical-hardware gates remain open.
+**Phase 2 software-build deliverable:** completed and CI-validated ARM64 root filesystem with provenance and checksums. **Phase 2 hardware integration is still open:** this artifact is explicitly not a bootable image.
 
 ## Phase 3 — Desktop Mode
 
