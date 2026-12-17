@@ -6,6 +6,16 @@
 **Base:** Debian Bookworm ARM64  
 **Artifact:** compressed root filesystem only
 
+## Verified CI build
+
+The first full ARM64 build completed successfully on 2026-12-17.
+
+- Workflow run: [Build #8](https://github.com/thepresidentrf/Steamos-ARM-edition/actions/runs/50003926033)
+- Build, archive validation, manifest checks and checksum verification: passed.
+- Uploaded artifact: `steamos-arm64-bookworm-rootfs-099d7a956786c9c0808ecc9fe89821fa6d921259`.
+- Artifact size: approximately 71 MiB.
+- Retention: 14 days from upload (expires 2026-12-31).
+
 ## What the pipeline builds
 
 The workflow creates an ARM64 Debian Bookworm userspace under ARM64 emulation, installs the package manifest in `build/config/packages-base.txt`, applies the project identity, and exports:
@@ -19,10 +29,10 @@ The manifest records the base container image ID, source commit, package-manifes
 ## Build methods
 
 - GitHub Actions: run **Build SteamOS ARM64 root filesystem** manually, or push changes under `build/` to `dev`.
-- Local Linux host: install Docker, Docker Buildx/QEMU ARM64 support and `zstd`; run `make -C build phase2-build`.
+- Local Linux host: install Docker with ARM64 emulation support; run `make -C build phase2-build`.
 - Validate an existing output with `make -C build phase2-validate`.
 
-The workflow uses Docker's ARM64 platform with QEMU emulation. It does not write to a physical disk.
+The workflow uses Docker's ARM64 platform with QEMU emulation. It does not write to a physical disk. The archive is gzip-compressed; a separate zstd installation is not required.
 
 ## Security and reproducibility
 
