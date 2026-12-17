@@ -26,7 +26,7 @@ The product is SteamOS ARM Edition. Debian stable ARM64 is the initial userspace
 
 ## Current status
 
-Phase 1 technical design and repository validation infrastructure are being completed on the dev branch. No bootable SteamOS ARM image exists yet.
+Phase 1 design baseline is complete. Phase 2 now has an ARM64 rootfs builder, artifact validator, provenance/checksum generation and GitHub Actions workflow on `dev`; the first automated build is being tested. A read-only CM1406 inventory collector and board-support audit are also present. No bootable SteamOS ARM image exists yet, and no rootfs artifact is considered validated until the workflow succeeds.
 
 The existing Tarkin Arch project is retained as a hardware reference for the CM1406 boot path and peripheral support. Its installer is not part of our build process. Kernel, DTB, firmware and Depthcharge-compatible boot assets must be audited and pinned separately before image assembly.
 
