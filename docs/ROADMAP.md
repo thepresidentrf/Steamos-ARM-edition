@@ -22,7 +22,7 @@ Status legend: [x] repository work completed; [ ] not yet completed; hardware ga
 - [x] Document repository structure, build provenance and release gates.
 - [x] Add an automated GitHub Actions validation workflow.
 - [x] Add a local validation script for Phase 1 configuration and safety rules.
-- [ ] Obtain a successful GitHub Actions run for the Phase 1 validation workflow.
+- [x] Obtain a successful GitHub Actions run for the Phase 1 validation workflow (run #8, all steps successful).
 
 **Phase 1 exit gate:** the repository validation workflow passes. This completes the design and build-preparation phase; it does not claim that the Chromebook has booted the new system.
 
