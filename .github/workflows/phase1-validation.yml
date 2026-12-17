@@ -1,0 +1,52 @@
+name: Phase 1 validation
+
+on:
+  push:
+    branches: [dev]
+    paths:
+      - "README.md"
+      - "docs/**"
+      - "build/**"
+      - ".github/workflows/phase1-validation.yml"
+  pull_request:
+    branches: [dev]
+    paths:
+      - "README.md"
+      - "docs/**"
+      - "build/**"
+      - ".github/workflows/phase1-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase1-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate ARM64 project baseline
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate Phase 1 files and decisions
+        shell: bash
+        run: bash build/scripts/validate-phase1.sh
+
+      - name: Check shell syntax
+        shell: bash
+        run: |
+          bash -n build/scripts/validate-phase1.sh
+          if [[ -f build/scripts/check-environment.sh ]]; then
+            bash -n build/scripts/check-environment.sh
+          fi
+          if [[ -f gaming/scripts/cm1406-gaming-preflight.sh ]]; then
+            bash -n gaming/scripts/cm1406-gaming-preflight.sh
+          fi
+          if [[ -f gaming/bin/steam-arm-session ]]; then
+            bash -n gaming/bin/steam-arm-session
+          fi
