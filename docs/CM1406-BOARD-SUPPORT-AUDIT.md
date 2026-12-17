@@ -66,6 +66,30 @@ It writes `/var/tmp/steamos-arm-cm1406-inventory.txt`. It only reads system meta
 
 The resulting report is required before kernel/DTB/module/firmware binaries can be safely pinned. Review the report before sharing it.
 
+## Physical-device observations — 2026-12-17
+
+The user-provided read-only diagnostics from the actual ChromeOS VT2 session confirm additional facts on this CM1406:
+
+- running kernel: `6.6.147-09727-ga904fa39a73f` on AArch64;
+- device tree compatible strings: `google,tarkin` and `mediatek,mt8189`;
+- DRM device exposes `card0` and `renderD128`, with connectors `eDP-1`, `HDMI-A-1` and `DP-1`;
+- platform device `13000000.gpu` is registered under `/sys/bus/platform/drivers/mali`;
+- `/sys/class/misc/mali0` exists and `/sys/module/mali_kbase` is present, confirming the ARM Mali kbase kernel driver interface is registered;
+- `/sys/class/devfreq/13000000.gpu` and Mali tracepoints are present;
+- `/sys/bus/platform/drivers/mediatek-drm` is present and the DRM device resolves through the MediaTek display driver;
+- the inspected `/lib/firmware/mediatek/mt8189` directory contains `scp.img`.
+
+Interpretation and limits:
+
+- This is stronger evidence than device-tree-only detection: the Mali platform device is bound to the `mali` driver and exposes the `mali0` interface.
+- The observed driver is the ARM Mali kbase kernel interface, not Panfrost. Do not assume that a standard upstream Mesa Panfrost stack applies.
+- These observations do **not** yet prove working userspace OpenGL ES, EGL, Vulkan, Mesa integration, Gamescope, or Steam.
+- The `renderD128` node is exposed by the MediaTek DRM device; its presence alone does not establish that it is a Mesa-compatible render node for the Mali GPU.
+- The `dmesg` query was denied with `Operation not permitted`; no kernel-log conclusions are drawn from it.
+- The firmware listing is limited to the inspected MT8189 directory and is not a complete firmware inventory.
+
+Next read-only checks should identify the Mali GPU model/version from its sysfs information, inspect the DRM device's driver and uevent metadata, and determine whether a matching userspace EGL/GLES/Vulkan stack is available. Do not attempt to load a different GPU driver or replace the ChromeOS kernel as part of these checks.
+
 ## Phase 2 hardware gate
 
 The following cannot be truthfully marked complete by repository work alone:
