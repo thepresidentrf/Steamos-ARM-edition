@@ -1,42 +1,66 @@
 # Development Roadmap
 
-Status legend: `planned`, `in progress`, `blocked`, `tested on CM1406`.
+Status legend: [x] repository work completed; [ ] not yet completed; hardware gates require physical CM1406 testing.
 
 ## Phase 0 — Baseline and provenance
+
 - [x] Identify the reference Tarkin Arch ARM project.
-- [x] Confirm its documented target board and hardware support.
-- [x] Record its exact release/commit and MIT license terms (`v1.70`, `d13f95e`).
-- [ ] Compare the reference USB image with the user's known-working setup.
-- [ ] Create a reproducible inventory of kernel, DTB, firmware and graphics components.
+- [x] Record its documented target board and hardware support claims.
+- [x] Record the reference release/commit and license terms (v1.70, d13f95e, MIT).
+- [ ] Compare the reference USB image with the user's previously working setup.
+- [ ] Produce a reproducible inventory of kernel, DTB, firmware and graphics components.
 
-## Phase 1 — Reproducible ARM base
-- [ ] Define a minimal Arch Linux ARM64 root filesystem for the CM1406.
-- [ ] Separate generic ARM packages from Tarkin-specific files.
-- [x] Add a read-only build scaffold, CM1406 metadata manifest and environment checker (no image writer).
-- [ ] Verify boot from USB while ChromeOS remains intact.
-- [ ] Verify network, display, input and audio on the actual device.
+## Phase 1 — Product and technical foundation
 
-## Phase 2 — Desktop Mode
-- [ ] Select and document the desktop session.
+- [x] Define SteamOS ARM Edition as an independent ARM64 gaming OS, not an official Valve release.
+- [x] Fix the target architecture (AArch64) and initial device (ASUS CM1406 / google,tarkin).
+- [x] Select minimal Debian stable ARM64 as the initial userspace foundation.
+- [x] Separate board boot support from the generic ARM64 root filesystem.
+- [x] Define Desktop Mode (KDE Plasma) and a separate controller-first Gaming Mode.
+- [x] Define USB-only development and internal ChromeOS storage protection rules.
+- [x] Create the base package manifest and machine-readable target metadata.
+- [x] Document repository structure, build provenance and release gates.
+- [x] Add an automated GitHub Actions validation workflow.
+- [x] Add a local validation script for Phase 1 configuration and safety rules.
+- [ ] Obtain a successful GitHub Actions run for the Phase 1 validation workflow.
+
+**Phase 1 exit gate:** the repository validation workflow passes. This completes the design and build-preparation phase; it does not claim that the Chromebook has booted the new system.
+
+## Phase 2 — ARM64 base and CM1406 board integration
+
+- [ ] Build a reproducible minimal ARM64 root filesystem in GitHub Actions.
+- [ ] Pin the Debian release, package versions where practical and package manifest hash.
+- [ ] Audit and pin CM1406 kernel, DTB, modules, firmware and Depthcharge-compatible boot assets.
+- [ ] Document the USB partition layout and boot payload.
+- [ ] Assemble a non-destructive test USB image only after board integration is reproducible.
+- [ ] Boot the image on the physical CM1406 while preserving internal ChromeOS storage.
+- [ ] Verify display, keyboard, touchpad, Wi-Fi, Bluetooth, audio, storage and power behavior.
+- [ ] Record recovery steps and known limitations.
+
+## Phase 3 — Desktop Mode
+
+- [ ] Integrate KDE Plasma and a supported Wayland session.
 - [ ] Add a branded but reversible desktop configuration.
-- [ ] Add system update and diagnostic commands.
-- [ ] Verify clean startup, shutdown and recovery.
+- [ ] Add system update, diagnostics and recovery commands.
+- [ ] Verify startup, shutdown, sleep/wake and fallback behavior on the device.
 
-## Phase 3 — Gaming Mode feasibility
-- [x] Add a read-only CM1406 gaming preflight diagnostic.
-- [x] Add a guarded Steam gamepad-UI launcher (requires an already installed ARM64 Steam client).
-- [x] Identify Valve's public-beta native ARM64 Steam client and a documented Armbian integration reference.\n- [ ] Adapt and verify a non-destructive native client bootstrap for Tarkin.
-- [ ] Verify required graphics APIs and Vulkan behavior on the Mali-G57.
-- [ ] Test Gamescope availability/build compatibility on ARM64.
-- [ ] Prototype a dedicated controller-friendly session.
-- [ ] Document game compatibility honestly; no x86/Proton promises.
+## Phase 4 — Gaming Mode and Steam compatibility
 
-## Phase 4 — Integration and release
-- [ ] Add session selection and safe fallback.
-- [ ] Build a USB image reproducibly.
+- [ ] Verify native ARM64 Steam client availability and dependencies.
+- [ ] Verify the Mali-G57 graphics path required by the client.
+- [ ] Evaluate Gamescope build and runtime compatibility on ARM64.
+- [ ] Prototype a dedicated controller-first session.
+- [ ] Add clean switching between Desktop Mode and Gaming Mode.
+- [ ] Test actual games and document compatibility honestly; do not promise x86/Proton support without evidence.
+
+## Phase 5 — Integration and release
+
+- [ ] Build a reproducible USB image with checksums and a build manifest.
+- [ ] Add a safe session selector and recovery fallback.
 - [ ] Test upgrades and recovery from a second USB image.
-- [ ] Publish known limitations, checksums and installation instructions.
+- [ ] Publish installation instructions, known limitations and recovery guidance.
+- [ ] Mark a release stable only after repeated physical CM1406 tests.
 
 ## Release gate
 
-No image is called stable until it boots repeatedly on the CM1406, preserves the internal ChromeOS installation, has a tested recovery route, and passes the hardware checks documented for that release.
+No image is called stable until it boots repeatedly on the CM1406, preserves the internal ChromeOS installation, has a tested recovery route and passes the hardware checks documented for that release.
