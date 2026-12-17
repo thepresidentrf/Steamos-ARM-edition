@@ -26,11 +26,13 @@ The product is SteamOS ARM Edition. Debian stable ARM64 is the initial userspace
 
 ## Current status
 
-Phase 1 design baseline is complete. Phase 2 now has an ARM64 rootfs builder, artifact validator, provenance/checksum generation and GitHub Actions workflow on `dev`; the first automated build is being tested. A read-only CM1406 inventory collector and board-support audit are also present. No bootable SteamOS ARM image exists yet, and no rootfs artifact is considered validated until the workflow succeeds.
+Phase 1 design baseline is complete. Phase 2's first full ARM64 rootfs build has **passed GitHub Actions**: the ARM64 userspace was built, archive integrity and required files were validated, checksums passed, and the non-bootable artifact was uploaded. The run is [Build #8](https://github.com/thepresidentrf/Steamos-ARM-edition/actions/runs/50003926033). The artifact is named `steamos-arm64-bookworm-rootfs-099d7a956786c9c0808ecc9fe89821fa6d921259` and is retained until 2026-12-31.
 
-The existing Tarkin Arch project is retained as a hardware reference for the CM1406 boot path and peripheral support. Its installer is not part of our build process. Kernel, DTB, firmware and Depthcharge-compatible boot assets must be audited and pinned separately before image assembly.
+This is a root filesystem, not a bootable image. The read-only CM1406 inventory collector and upstream board-support audit are present. Exact kernel, DTB, modules, firmware and Depthcharge-compatible boot assets still need to be matched to the actual Chromebook before a USB image can be assembled.
 
-Native ARM64 Steam, Gamescope, Vulkan gaming, x86 translation and Proton remain compatibility investigations. They are not promised by the base-system design.
+The existing Tarkin Arch project is retained only as a hardware reference; its installer is not part of our build process. No build step writes to the Chromebook's internal storage.
+
+Native ARM64 Steam, Gamescope, Vulkan gaming, x86 translation and Proton remain compatibility investigations. They are not promised by the base-system build.
 
 ## Repository map
 
