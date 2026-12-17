@@ -10,7 +10,7 @@
 
 The workflow creates an ARM64 Debian Bookworm userspace under ARM64 emulation, installs the package manifest in `build/config/packages-base.txt`, applies the project identity, and exports:
 
-- `steamos-arm64-bookworm-rootfs.tar.zst`
+- `steamos-arm64-bookworm-rootfs.tar.gz`
 - `build-manifest.txt`
 - `SHA256SUMS`
 
