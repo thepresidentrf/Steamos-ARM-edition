@@ -37,11 +37,6 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
-      - name: Install archive tools
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y zstd
-
       - name: Build ARM64 root filesystem
         run: bash build/scripts/build-arm64-rootfs.sh dist/phase2
 
@@ -53,7 +48,7 @@ jobs:
         with:
           name: steamos-arm64-bookworm-rootfs-${{ github.sha }}
           path: |
-            dist/phase2/steamos-arm64-bookworm-rootfs.tar.zst
+            dist/phase2/steamos-arm64-bookworm-rootfs.tar.gz
             dist/phase2/build-manifest.txt
             dist/phase2/SHA256SUMS
           if-no-files-found: error
