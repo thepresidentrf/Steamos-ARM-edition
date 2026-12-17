@@ -1,0 +1,29 @@
+# SteamOS ARM Edition — minimal Debian ARM64 base package manifest
+# Reviewed starting manifest, not an installed package lock.
+# Gaming Mode, Steam, Gamescope and GPU-specific components stay out of this layer.
+
+systemd
+systemd-sysv
+dbus
+sudo
+ca-certificates
+curl
+wget
+openssh-client
+iproute2
+iputils-ping
+network-manager
+wpasupplicant
+bluez
+alsa-utils
+pciutils
+usbutils
+v4l-utils
+firmware-linux
+firmware-misc-nonfree
+locales
+keyboard-configuration
+console-setup
+less
+nano
+vim-tiny
